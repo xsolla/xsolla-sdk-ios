@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.14.0] - 2026-10-29
+
+### Added
+
+- Added `installSource` to `SKPaymentSettings` to send your own distribution channel as `user.mobile_app.install_source`, instead of the detected one.
+
 ## [3.13.0] - 2026-09-29
 
 ### Added

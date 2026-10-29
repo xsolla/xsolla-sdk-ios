@@ -775,6 +775,12 @@ SWIFT_CLASS("_TtC15XsollaMobileSDK17SKPaymentSettings")
 /// It must equal the customer user id your attribution SDK (AppsFlyer, etc.) reports, or the
 /// events will not match up. Leave it unset to keep the default key, the player’s Xsolla Login id.
 @property (nonatomic, copy) NSString * _Nullable attributionUserId;
+/// The channel this build is distributed through, such as your own website or launcher. Purchases
+/// made in the build are attributed to this channel.
+/// Set it when you distribute the build yourself. Leave it unset and the SDK detects the channel on
+/// iOS 17.4 and later (App Store, web distribution or an alternative marketplace), and reports none
+/// on earlier versions.
+@property (nonatomic, copy) NSString * _Nullable installSource;
 /// Provide a custom tracking identifier that will be passed to payments.
 @property (nonatomic, copy) NSString * _Nullable trackingId;
 /// Payment method ID. It determines the display of currency in the payment interface, as some payment methods may only support certain currencies.
