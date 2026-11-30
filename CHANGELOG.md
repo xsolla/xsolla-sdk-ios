@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.15.0] - 2026-11-30
+
+### Added
+
+- Added `externalTransactionToken` to `SKPayment`, sent as `settings.sdk.external_transaction_token` to pass Apple's external purchase token with the order.
+
 ## [3.14.0] - 2026-10-29
 
 ### Added

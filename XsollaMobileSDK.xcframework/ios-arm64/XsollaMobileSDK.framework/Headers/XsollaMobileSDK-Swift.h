@@ -513,6 +513,9 @@ SWIFT_CLASS_NAMED("SKPayment")
 @property (nonatomic, copy) NSString * _Nullable customPayload;
 /// Transaction external id. https://developers.xsolla.com/doc/pay-station/references/faq/#faq_payments_q_new_transaction_external_id
 @property (nonatomic, copy) NSString * _Nullable externalIdentifier;
+/// Token Apple issued for this external purchase, from <code>ExternalPurchaseCustomLink.token(for:)</code>.
+/// Pass the token string as Apple returns it. Sent as <code>settings.sdk.external_transaction_token</code> when the order is created.
+@property (nonatomic, copy) NSString * _Nullable externalTransactionToken;
 /// Payment method ID. Overrides payment method from settings. It determines the display of currency in the payment interface, as some payment methods may only support certain currencies.
 /// https://developers.xsolla.com/api/shop-builder/operation/create-order-with-item/#!path=settings/payment_method&t=request
 @property (nonatomic, strong) NSNumber * _Nullable paymentMethodId;
