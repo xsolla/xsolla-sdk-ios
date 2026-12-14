@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.16.0] - 2026-12-14
+
+### Changed
+
+- The privacy manifest now declares Email Address, Name, Phone Number, Physical Address, Coarse Location, Purchase History and Other Diagnostic Data, instead of only User ID, Device ID and Payment Info.
+
+### Fixed
+
+- Objective-C code that uses the `SKProduct` class now builds for devices, instead of failing to link.
+- A purchase the player leaves in Pay Station without paying now fails with `.paymentCancelled`, instead of `.paymentInvalid`.
+
 ## [3.15.0] - 2026-11-30
 
 ### Added

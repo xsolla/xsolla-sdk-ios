@@ -10,7 +10,7 @@
 		</data>
 		<key>Headers/XsollaMobileSDK-Swift.h</key>
 		<data>
-		y4lddgoF7hZ6lmUki/nEE7tAkPU=
+		5lPsFrnLoTmrVTC28Z5vMMobRq8=
 		</data>
 		<key>Headers/XsollaMobileSDK.h</key>
 		<data>
@@ -18,55 +18,55 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		yNhYZIVdqMnaf6gfyAbJ2Idoo8M=
+		pbTGwwDx8m28Hc19xTc8tLbQE+Y=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		hvgTucrSSZKpTMZD9ZjH2WGToA4=
+		HHRy3aUzvqP4INyaxy9yGDopL8w=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		puubQ9/lF67RqOXmymLPX+uwpBE=
+		JrsaqfDwBHJZPNgjFwGlr9LJ+uo=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		8jPZ9XTKKoqlDH7Ik78zyLmqRSw=
+		sN6cGg+nNQNFl1b7BsLCTdo4ajY=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		c4cP8zoTL+h6IbL8okVQqxoSkoA=
+		fmRHJWH50gYTxwQs+UBrJrDXW4s=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		0NqOoJb3fBfQEhfOmWoQWfN766c=
+		sv/OzvBkrhewI9dPHEvbCaAAvOY=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		8Yicgseq6bOEos7Syhg8NDMeZm0=
+		/33DD9leElgXAQxQD1Mjsiu9g8U=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		s0CiNf0qPzU0XeuOxpjG7Yvf6LM=
+		f1E2tndNo0/7ya4oNFbO6dfPHvM=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		8jPZ9XTKKoqlDH7Ik78zyLmqRSw=
+		sN6cGg+nNQNFl1b7BsLCTdo4ajY=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		LaU7wpIv+0LgvkeOrvbMsdH67qc=
+		yhidXMoSp3orVl/XG4a9dRDJIcY=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		eYXt+ExLjKteV5L2XWreYACmgy0=
+		WmMAANRe5v2IFNR0r+SrhAJzg9E=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		creXtlv+utmCEmKMd+idyHtzzcc=
+		QD+Ab8q3ggZAqMy5UY4p5mJSaF4=
 		</data>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		3cTVlUhki7ide7LOwBqn6CHWj4g=
+		BZXxj4wn0PNm5m53LRKXZCAKhNQ=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -74,7 +74,7 @@
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
-		5epUxLN0CduoZmrlVYpMtbYhHWc=
+		O/HDxIv5IuCyrliUM70+CygGVlU=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -90,7 +90,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			+evRTihMzFzVcPtn6Inbrbzj6GIWpZQj10FLVidJIew=
+			oFMZCWFvNZULblS45SMxZogCjkj2ms3CZA1U1Xkkrdc=
 			</data>
 		</dict>
 		<key>Headers/XsollaMobileSDK.h</key>
@@ -104,84 +104,84 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3MWqE3yawMqA6moldS7lcp4ERMEnbHq8xBGsaWbXmJA=
+			Kie0mlqhJvuyXoYDMHjfYDNGTzTd90JrkBv5WDxwcLY=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			odKuk/lZ8HsxxWBke9duGFxWcGwoZ9572NnvcYA7IIw=
+			JGbeTZzn47GQ20byVePISHMMOgcvQqbFLyIQVui6MKQ=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Rc5c5FT3u9pGQg19QcfFs8epIEAJ+6HBzSWQxJdV6uQ=
+			XnMNNK4JrRKE009q/0dj76Tgu8U4K5M6HkaaA+yqL3w=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WEC1UKsmHtWyPB7cmCkFUcDvSARdHWYE53tA23dFpis=
+			L+PmpRVpyp+ScLOupk0L/KY/wsgCYae6wXz6Ivwuz1s=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			C+5C246fO1O6C+p3QPXCV6sTAp1zoXeK5veAmB+Vfd4=
+			owtm7UnQ6Ffey6v+KBJAPLs2pjG5+WlXUF1eKLFCA2A=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LSPrEPDmuyaL5GvN6yhSqbpUum/Y3obmJhsLDO2AfPU=
+			hMjZm51UteNkE/rE6zqKu+IplswfRum8o+k2KMRLWaY=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9cDqdSUP9plLxo7IetHaXXgUYUxuasQRhssVcjcPuZg=
+			RCT0Uk1GcINgyQrhoBQkOHItMW2m1JO/Dqz+JzT2YOs=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Rc5c5FT3u9pGQg19QcfFs8epIEAJ+6HBzSWQxJdV6uQ=
+			XnMNNK4JrRKE009q/0dj76Tgu8U4K5M6HkaaA+yqL3w=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			x2KaXy7RuxejIsxbAjQiELQPdpXXQF2ZzyyqCumdHg8=
+			ri+q5DaKR7Y/Zn+E5I5MX74BMvoDzFX6c52XWYIbQdk=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			OFSzcgZyoYBXwxqMY/0p92ux3rr3Zprufi5agOZTQR8=
+			m5qcclA2oeSmwyLWj2p40G4Yb5Xy9wcAzkATfTBfLoE=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5+4YoBfb42tsRBNtsKfL1GMu1TBzoBDbO9s7aFM5mXw=
+			GCcE1p04Sc65kI3S43Lr1sfOyyM6znbmah5kSEK0LR0=
 			</data>
 		</dict>
 		<key>Modules/XsollaMobileSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y34+31W7IEN4OCEXbfk7bpxjona6BF6bPRbF8PfJUGs=
+			/93xBi0KUABpNwi8F7gW0jMr+iOeqnGT9z704zhenvs=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -195,7 +195,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Z+oNWI/oatz4Zdqefgk4130tayafpDRyv980bzBaZks=
+			wQJrVGOByMbp6klRDaS24MF5+nSAWoPoM1xcI9VLg2I=
 			</data>
 		</dict>
 	</dict>

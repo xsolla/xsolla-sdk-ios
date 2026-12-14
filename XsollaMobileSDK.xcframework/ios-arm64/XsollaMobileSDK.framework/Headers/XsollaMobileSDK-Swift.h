@@ -330,6 +330,7 @@ SWIFT_CLASS("_TtC15XsollaMobileSDK15ContainerWindow")
 
 @class SKPaymentSettings;
 @class XMAccessTokenInfo;
+@class XMLoginRegistrationOptions;
 enum XMSocialNetworkProvider : NSInteger;
 /// Provides functions for managing user authentication through Xsolla
 SWIFT_CLASS_NAMED("LoginManager")
@@ -381,6 +382,80 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) XMLoginManager * _Nonn
 /// \param settings The payment settings.
 ///
 - (void)clearWidgetAuthTokenWithSettings:(SKPaymentSettings * _Nonnull)settings;
+/// [BETA] Signs in to the Xsolla Login project with a username or email and the password the app collected in its own
+/// form. The token is cached like the Login widget’s, so <code>loadWidgetAuthToken</code> returns and refreshes it later.
+/// Needs <code>loginProjectId</code> and <code>oAuth2ClientId</code>, and email and password authentication on in the Login project.
+/// \param settings The payment settings.
+///
+/// \param username The username or email of the account.
+///
+/// \param password The account’s password.
+///
+/// \param completion Called with <code>(token, nil)</code> on success or <code>(nil, error)</code>. The error is a <code>LoginPasswordError</code>.
+///
+- (void)authWithPasswordWithSettings:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username password:(NSString * _Nonnull)password completion:(void (^ _Nonnull)(XMAccessTokenInfo * _Nullable, NSError * _Nullable))completion;
+/// [BETA] Signs in with a username or email and password. iOS 13+ alternative to <code>authWithPassword(_:username:password:completion:)</code>.
+///
+/// throws:
+/// A <code>LoginPasswordError</code>.
+- (void)authWithPassword:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username password:(NSString * _Nonnull)password completionHandler:(void (^ _Nonnull)(XMAccessTokenInfo * _Nullable, NSError * _Nullable))completionHandler SWIFT_AVAILABILITY(ios,introduced=13.0);
+/// [BETA] Creates an account in the Xsolla Login project. When the project signs new users in right away, the token
+/// comes back and is cached like <code>authWithPassword</code>’s. When it asks them to confirm their email first, the call
+/// succeeds without a token and the user signs in after following the link.
+/// \param settings The payment settings.
+///
+/// \param username The new account’s username.
+///
+/// \param password The new account’s password.
+///
+/// \param email The new account’s email.
+///
+/// \param options Consent, newsletter and the confirmation link’s redirect.
+///
+/// \param completion Called with <code>(token, nil)</code> or <code>(nil, nil)</code> on success, or <code>(nil, error)</code>. The error is a
+/// <code>LoginPasswordError</code>.
+///
+- (void)registerWithSettings:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username password:(NSString * _Nonnull)password email:(NSString * _Nonnull)email options:(XMLoginRegistrationOptions * _Nonnull)options completion:(void (^ _Nonnull)(XMAccessTokenInfo * _Nullable, NSError * _Nullable))completion;
+/// [BETA] Creates an account. iOS 13+ alternative to <code>register(_:username:password:email:options:completion:)</code>.
+///
+/// throws:
+/// A <code>LoginPasswordError</code>.
+///
+/// returns:
+/// The token, or <code>nil</code> when the user confirms their email first.
+- (void)register:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username password:(NSString * _Nonnull)password email:(NSString * _Nonnull)email options:(XMLoginRegistrationOptions * _Nonnull)options completionHandler:(void (^ _Nonnull)(XMAccessTokenInfo * _Nullable, NSError * _Nullable))completionHandler SWIFT_AVAILABILITY(ios,introduced=13.0);
+/// [BETA] Sends the user an email with a link to set a new password.
+/// \param settings The payment settings.
+///
+/// \param username The username or email of the account.
+///
+/// \param redirectUrl Where the user lands after setting the password. One of the Login project’s callback URLs; the
+/// project’s own when <code>nil</code>.
+///
+/// \param completion Called with <code>nil</code> on success or a <code>LoginPasswordError</code>.
+///
+- (void)resetPasswordWithSettings:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username redirectUrl:(NSString * _Nullable)redirectUrl completion:(void (^ _Nonnull)(NSError * _Nullable))completion;
+/// [BETA] Sends the password reset email. iOS 13+ alternative to <code>resetPassword(_:username:redirectUrl:completion:)</code>.
+///
+/// throws:
+/// A <code>LoginPasswordError</code>.
+- (void)resetPassword:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username redirectUrl:(NSString * _Nullable)redirectUrl completionHandler:(void (^ _Nonnull)(NSError * _Nullable))completionHandler SWIFT_AVAILABILITY(ios,introduced=13.0);
+/// [BETA] Sends the account confirmation email again, for an account that signs in with <code>LoginPasswordErrorReason.accountNotConfirmed</code>.
+/// \param settings The payment settings.
+///
+/// \param username The username or email of the account.
+///
+/// \param redirectUrl Where the confirmation link leads. One of the Login project’s callback URLs;
+/// <code>settings.redirectUrl</code> when <code>nil</code>.
+///
+/// \param completion Called with <code>nil</code> on success or a <code>LoginPasswordError</code>.
+///
+- (void)resendConfirmationLinkWithSettings:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username redirectUrl:(NSString * _Nullable)redirectUrl completion:(void (^ _Nonnull)(NSError * _Nullable))completion;
+/// [BETA] Sends the confirmation email again. iOS 13+ alternative to <code>resendConfirmationLink(_:username:redirectUrl:completion:)</code>.
+///
+/// throws:
+/// A <code>LoginPasswordError</code>.
+- (void)resendConfirmationLink:(SKPaymentSettings * _Nonnull)settings username:(NSString * _Nonnull)username redirectUrl:(NSString * _Nullable)redirectUrl completionHandler:(void (^ _Nonnull)(NSError * _Nullable))completionHandler SWIFT_AVAILABILITY(ios,introduced=13.0);
 /// Authenticates with a social network provider using the provided access token (Objective-C compatible).
 /// \param settings The payment settings.
 ///
@@ -392,6 +467,48 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) XMLoginManager * _Nonn
 ///
 - (void)authWithSocialProviderWithSettings:(SKPaymentSettings * _Nonnull)settings provider:(enum XMSocialNetworkProvider)provider socialAccessToken:(NSString * _Nonnull)socialAccessToken completion:(void (^ _Nonnull)(XMAccessTokenInfo * _Nullable, NSError * _Nullable))completion;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+/// An error of an email and password call of <code>LoginManager</code>. An <code>NSError</code> in the <code>com.xsolla.login.password.error</code>
+/// domain whose code is the <code>reason</code>.
+SWIFT_CLASS_NAMED("LoginPasswordError")
+@interface XMLoginPasswordError : NSError
+- (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
+@property (nonatomic, readonly, copy) NSString * _Nonnull localizedDescription;
+@property (nonatomic, readonly, copy) NSString * _Nonnull description;
+@property (nonatomic, readonly, copy) NSString * _Nonnull debugDescription;
+- (nonnull instancetype)initWithDomain:(NSString * _Nonnull)domain code:(NSInteger)code userInfo:(NSDictionary<NSString *, id> * _Nullable)dict SWIFT_UNAVAILABLE;
+@end
+
+/// Why an email and password call of <code>LoginManager</code> failed, for the cases an app can act on.
+typedef SWIFT_ENUM_NAMED(NSInteger, XMLoginPasswordErrorReason, "LoginPasswordErrorReason", open) {
+/// Any other failure, such as a network failure or settings without <code>loginProjectId</code> or <code>oAuth2ClientId</code>.
+/// The error’s message tells more.
+  XMLoginPasswordErrorReasonOther = 0,
+/// No account has this username or email, or its password is another one. Login API error <code>003-001</code>.
+  XMLoginPasswordErrorReasonWrongUsernameOrPassword = 1,
+/// The account’s email was never confirmed. Login API error <code>003-007</code>. <code>resendConfirmationLink</code> sends the link again.
+  XMLoginPasswordErrorReasonAccountNotConfirmed = 2,
+/// The server wants a captcha solved first, usually after several failed attempts. Login API error <code>010-007</code>.
+  XMLoginPasswordErrorReasonCaptchaRequired = 3,
+/// The Login project has email and password authentication turned off. Login API error <code>003-021</code>.
+  XMLoginPasswordErrorReasonAuthenticationDisabled = 4,
+/// The account is banned. Login API error <code>002-040</code>.
+  XMLoginPasswordErrorReasonAccountBanned = 5,
+};
+
+@class NSNumber;
+/// Options of <code>LoginManager.register</code>.
+SWIFT_CLASS_NAMED("LoginRegistrationOptions")
+@interface XMLoginRegistrationOptions : NSObject
+/// Where the confirmation email’s link leads. One of the Login project’s callback URLs; <code>SKPaymentSettings.redirectUrl</code>
+/// when <code>nil</code>.
+@property (nonatomic, copy) NSString * _Nullable redirectUrl;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+/// <code>acceptConsent</code> for Objective-C: a boolean <code>NSNumber</code>, or <code>nil</code>.
+@property (nonatomic, strong) NSNumber * _Nullable acceptConsent;
+/// <code>promoEmailAgreement</code> for Objective-C: a boolean <code>NSNumber</code>, or <code>nil</code>.
+@property (nonatomic, strong) NSNumber * _Nullable promoEmailAgreement;
 @end
 
 @class XMRetryPolicy;
@@ -419,7 +536,6 @@ SWIFT_CLASS_NAMED("RetryPolicies")
 @end
 
 enum XMRetryPolicyType : NSInteger;
-@class NSNumber;
 /// Represents a retry policy configuration.
 /// Supports both uniform and exponential backoff retry strategies.
 SWIFT_CLASS_NAMED("RetryPolicy")
@@ -1253,7 +1369,21 @@ SWIFT_CLASS("_TtC15XsollaMobileSDK17XMAccessTokenInfo")
 @property (nonatomic, readonly, copy) NSString * _Nullable refreshToken;
 /// JWT type. Can be <em>bearer</em>.
 @property (nonatomic, readonly, copy) NSString * _Nonnull tokenType;
+/// OIDC ID token. Populated by the Xsolla ID flow when the <code>openid</code> scope is requested.
+@property (nonatomic, readonly, copy) NSString * _Nullable idToken;
 /// Initializes <code>XMAccessTokenInfo</code> with specified parameters.
+/// \param accessToken The access token string.
+///
+/// \param expiresIn The expiration date of the token.
+///
+/// \param refreshToken The refresh token string.
+///
+/// \param tokenType The type of the token.
+///
+/// \param idToken The OIDC ID token.
+///
+- (nonnull instancetype)initWithAccessToken:(NSString * _Nonnull)accessToken expiresIn:(NSDate * _Nullable)expiresIn refreshToken:(NSString * _Nullable)refreshToken tokenType:(NSString * _Nonnull)tokenType idToken:(NSString * _Nullable)idToken OBJC_DESIGNATED_INITIALIZER;
+/// Initializes <code>XMAccessTokenInfo</code> without an ID token.
 /// \param accessToken The access token string.
 ///
 /// \param expiresIn The expiration date of the token.
