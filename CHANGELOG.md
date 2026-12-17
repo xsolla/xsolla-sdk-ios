@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.16.1] - 2026-12-17
+
+### Fixed
+
+- Pay Station on an unfolded iPhone Duo now opens the way it does on iPad, with `paystationPresentationForPad` and no forced orientation, instead of crashing the app.
+
 ## [3.16.0] - 2026-12-14
 
 ### Changed

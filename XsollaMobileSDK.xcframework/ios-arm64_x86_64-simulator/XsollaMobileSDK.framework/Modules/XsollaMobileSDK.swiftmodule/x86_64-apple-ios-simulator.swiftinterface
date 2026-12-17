@@ -15,6 +15,112 @@ import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+@objc(SKXProductsRequest) @objcMembers public class SKProductsRequest : XsollaMobileSDK.SKRequest {
+  @objc weak public var delegate: (any XsollaMobileSDK.SKProductsRequestDelegate)?
+  @objc(initWithProductIdentifiers:) public init(productIdentifiers: Swift.Set<Swift.String>)
+  @objc override public func start()
+  @objc override public func cancel()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SKXErrorUserInfoKeys) final public class SKXErrorUserInfoKeys : ObjectiveC.NSObject {
+  @objc public static let httpStatusCode: Swift.String
+  @objc public static let backendErrorCode: Swift.String
+  @objc public static let backendErrorMessage: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+public struct AccessTokenInfo : Swift.Codable {
+  public let accessToken: Swift.String
+  public let expiresIn: Foundation.Date?
+  public let refreshToken: Swift.String?
+  public let tokenType: Swift.String
+  public let idToken: Swift.String?
+  public var payload: XsollaMobileSDK.JwtPayload? {
+    get
+  }
+  public init(from token: XsollaMobileSDK.XMAccessTokenInfo)
+  public init(accessToken: Swift.String, expiresIn: Foundation.Date?, refreshToken: Swift.String?, tokenType: Swift.String, idToken: Swift.String? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@objc @objcMembers public class XMAccessTokenInfo : ObjectiveC.NSObject {
+  @objc final public let accessToken: Swift.String
+  @objc final public let expiresIn: Foundation.Date?
+  @objc final public let refreshToken: Swift.String?
+  @objc final public let tokenType: Swift.String
+  @objc final public let idToken: Swift.String?
+  public init(from token: XsollaMobileSDK.AccessTokenInfo)
+  @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date?, refreshToken: Swift.String?, tokenType: Swift.String, idToken: Swift.String?)
+  @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date? = nil, refreshToken: Swift.String? = nil, tokenType: Swift.String)
+  @objc public func toJsonString() -> Swift.String?
+  @objc deinit
+}
+@objc(SKXProductsRequestDelegate) public protocol SKProductsRequestDelegate : XsollaMobileSDK.SKRequestDelegate {
+  @objc(productsRequest:didReceiveResponse:) func productsRequest(_ request: XsollaMobileSDK.SKProductsRequest, didReceive response: XsollaMobileSDK.SKProductsResponse)
+}
+@_inheritsConvenienceInitializers @objc(SKXMutablePayment) @objcMembers public class SKMutablePayment : XsollaMobileSDK.SKPayment {
+  @objc required public init(product: XsollaMobileSDK.SKProduct)
+  @objc deinit
+}
+@objc(XMTokenPayment) @objcMembers public class TokenPayment : ObjectiveC.NSObject {
+  @objc final public let paystationToken: Swift.String
+  public var isSandbox: Swift.Bool?
+  public var projectId: Swift.Int?
+  @objc @available(*, deprecated, message: "Deprecated")
+  public var allowFinishedWithoutOrderId: Swift.Bool {
+    @objc get
+    @objc set
+  }
+  public init(_ paystationToken: Swift.String, isSandbox: Swift.Bool? = nil)
+  @objc(initWithPaystationToken:) convenience public init(paystationToken: Swift.String)
+  @objc(initWithPaystationToken:isSandbox:) convenience public init(paystationToken: Swift.String, isSandbox: Swift.Bool)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SKXProductsResponse) @objcMembers public class SKProductsResponse : ObjectiveC.NSObject {
+  @objc public var products: [XsollaMobileSDK.SKProduct] {
+    get
+  }
+  @objc public var invalidProductIdentifiers: [Swift.String] {
+    get
+  }
+  @objc deinit
+}
+@objc(SKXPayment) @objcMembers public class SKPayment : ObjectiveC.NSObject {
+  @objc public var productIdentifier: Swift.String {
+    @objc get
+  }
+  @objc public var quantity: Swift.Int {
+    get
+  }
+  @objc public var requestData: Foundation.Data? {
+    @objc get
+  }
+  @objc public var applicationUsername: Swift.String? {
+    @objc get
+  }
+  @objc public var customPayload: Swift.String?
+  @objc public var externalIdentifier: Swift.String?
+  @objc public var externalTransactionToken: Swift.String?
+  public var paymentMethod: Swift.Int?
+  @objc public var paymentMethodId: Foundation.NSNumber? {
+    @objc get
+    @objc set
+  }
+  @objc required public init(product: XsollaMobileSDK.SKProduct)
+  @objc(paymentWithProduct:) public class func payment(with product: XsollaMobileSDK.SKProduct) -> Self
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(XMRetryPolicies) @objcMembers public class RetryPolicies : ObjectiveC.NSObject {
+  @objc public var defaultRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var pendingOrderStatusQueryRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var createOrderRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var authenticateRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var queryProductsRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var queryPurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var consumePurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc override dynamic public init()
+  @objc deinit
+}
 @_inheritsConvenienceInitializers @objc(SKXRequest) public class SKRequest : ObjectiveC.NSObject {
   @objc(start) public func start()
   @objc(cancel) public func cancel()
@@ -340,6 +446,31 @@ import _SwiftConcurrencyShims
   @objc public func cancel() -> Swift.Bool
   @objc deinit
 }
+@objc @_hasMissingDesignatedInitializers public class SKXRestorationError : Foundation.NSError, @unchecked Swift.Sendable {
+  public var errorCode: XsollaMobileSDK.SKRestorationError {
+    get
+  }
+  required public init(code: XsollaMobileSDK.SKRestorationError, userInfo dict: [Swift.String : Any]? = nil)
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public var localizedDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc public enum SKRestorationError : Swift.Int {
+  case notConfigured = 0
+  case purchaseInProgress = 1
+  case alreadyInProgress = 2
+  case pendingTransactions = 3
+  case requestFailed = 4
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
 public struct JwtPayload : Swift.Codable {
   public let iss: Swift.String
   public let sub: Swift.String
@@ -374,31 +505,6 @@ public struct JwtPayload : Swift.Codable {
   @objc optional func paymentQueue(_ queue: XsollaMobileSDK.SKPaymentQueue, event: XsollaMobileSDK.SKPaymentTransactionPaystationEvent, for transaction: XsollaMobileSDK.SKPaymentTransaction)
   @objc optional func paymentQueueDidLogin(_ queue: XsollaMobileSDK.SKPaymentQueue)
 }
-@objc @_hasMissingDesignatedInitializers public class SKXRestorationError : Foundation.NSError, @unchecked Swift.Sendable {
-  public var errorCode: XsollaMobileSDK.SKRestorationError {
-    get
-  }
-  required public init(code: XsollaMobileSDK.SKRestorationError, userInfo dict: [Swift.String : Any]? = nil)
-  @objc override dynamic public var description: Swift.String {
-    @objc get
-  }
-  @objc override dynamic public var localizedDescription: Swift.String {
-    @objc get
-  }
-  @objc deinit
-}
-@objc public enum SKRestorationError : Swift.Int {
-  case notConfigured = 0
-  case purchaseInProgress = 1
-  case alreadyInProgress = 2
-  case pendingTransactions = 3
-  case requestFailed = 4
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
 public enum SocialNetworkProvider : Swift.String {
   case xsolla
   case epicgames
@@ -430,6 +536,17 @@ public enum SocialNetworkProvider : Swift.String {
     get
   }
 }
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class ContainerVC : UIKit.UIViewController {
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency.MainActor @preconcurrency public func present(_ viewControllerToPresent: UIKit.UIViewController, animated: Swift.Bool, in rootVC: UIKit.UIViewController, completion: (() -> Swift.Void)? = nil)
+  @_Concurrency.MainActor @preconcurrency public var forceInterfaceOrientation: UIKit.UIInterfaceOrientationMask?
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var supportedInterfaceOrientations: UIKit.UIInterfaceOrientationMask {
+    @objc get
+  }
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
 @objc public enum SKPaymentTransactionState : Swift.Int {
   case purchasing = 0
   case purchased = 1
@@ -441,17 +558,6 @@ public enum SocialNetworkProvider : Swift.String {
   public var rawValue: Swift.Int {
     get
   }
-}
-@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class ContainerVC : UIKit.UIViewController {
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
-  @_Concurrency.MainActor @preconcurrency public func present(_ viewControllerToPresent: UIKit.UIViewController, animated: Swift.Bool, in rootVC: UIKit.UIViewController, completion: (() -> Swift.Void)? = nil)
-  @_Concurrency.MainActor @preconcurrency public var forceInterfaceOrientation: UIKit.UIInterfaceOrientationMask?
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var supportedInterfaceOrientations: UIKit.UIInterfaceOrientationMask {
-    @objc get
-  }
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
-  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
-  @objc deinit
 }
 @_hasMissingDesignatedInitializers @objc(SKXProduct) @objcMembers public class SKProduct : ObjectiveC.NSObject {
   @objc public var productIdentifier: Swift.String {
@@ -548,112 +654,12 @@ public enum SocialNetworkProvider : Swift.String {
     get
   }
 }
-@objc(SKXProductsRequest) @objcMembers public class SKProductsRequest : XsollaMobileSDK.SKRequest {
-  @objc weak public var delegate: (any XsollaMobileSDK.SKProductsRequestDelegate)?
-  @objc(initWithProductIdentifiers:) public init(productIdentifiers: Swift.Set<Swift.String>)
-  @objc override public func start()
-  @objc override public func cancel()
-  @objc deinit
-}
-@_inheritsConvenienceInitializers @objc(SKXErrorUserInfoKeys) final public class SKXErrorUserInfoKeys : ObjectiveC.NSObject {
-  @objc public static let httpStatusCode: Swift.String
-  @objc public static let backendErrorCode: Swift.String
-  @objc public static let backendErrorMessage: Swift.String
-  @objc override dynamic public init()
-  @objc deinit
-}
-public struct AccessTokenInfo : Swift.Codable {
-  public let accessToken: Swift.String
-  public let expiresIn: Foundation.Date?
-  public let refreshToken: Swift.String?
-  public let tokenType: Swift.String
-  public let idToken: Swift.String?
-  public var payload: XsollaMobileSDK.JwtPayload? {
-    get
-  }
-  public init(from token: XsollaMobileSDK.XMAccessTokenInfo)
-  public init(accessToken: Swift.String, expiresIn: Foundation.Date?, refreshToken: Swift.String?, tokenType: Swift.String, idToken: Swift.String? = nil)
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-}
-@objc @objcMembers public class XMAccessTokenInfo : ObjectiveC.NSObject {
-  @objc final public let accessToken: Swift.String
-  @objc final public let expiresIn: Foundation.Date?
-  @objc final public let refreshToken: Swift.String?
-  @objc final public let tokenType: Swift.String
-  @objc final public let idToken: Swift.String?
-  public init(from token: XsollaMobileSDK.AccessTokenInfo)
-  @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date?, refreshToken: Swift.String?, tokenType: Swift.String, idToken: Swift.String?)
-  @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date? = nil, refreshToken: Swift.String? = nil, tokenType: Swift.String)
-  @objc public func toJsonString() -> Swift.String?
-  @objc deinit
-}
-@objc(SKXProductsRequestDelegate) public protocol SKProductsRequestDelegate : XsollaMobileSDK.SKRequestDelegate {
-  @objc(productsRequest:didReceiveResponse:) func productsRequest(_ request: XsollaMobileSDK.SKProductsRequest, didReceive response: XsollaMobileSDK.SKProductsResponse)
-}
-@_inheritsConvenienceInitializers @objc(SKXMutablePayment) @objcMembers public class SKMutablePayment : XsollaMobileSDK.SKPayment {
-  @objc required public init(product: XsollaMobileSDK.SKProduct)
-  @objc deinit
-}
-@objc(XMTokenPayment) @objcMembers public class TokenPayment : ObjectiveC.NSObject {
-  @objc final public let paystationToken: Swift.String
-  public var isSandbox: Swift.Bool?
-  public var projectId: Swift.Int?
-  @objc @available(*, deprecated, message: "Deprecated")
-  public var allowFinishedWithoutOrderId: Swift.Bool {
-    @objc get
-    @objc set
-  }
-  public init(_ paystationToken: Swift.String, isSandbox: Swift.Bool? = nil)
-  @objc(initWithPaystationToken:) convenience public init(paystationToken: Swift.String)
-  @objc(initWithPaystationToken:isSandbox:) convenience public init(paystationToken: Swift.String, isSandbox: Swift.Bool)
-  @objc deinit
-}
-@_hasMissingDesignatedInitializers @objc(SKXProductsResponse) @objcMembers public class SKProductsResponse : ObjectiveC.NSObject {
-  @objc public var products: [XsollaMobileSDK.SKProduct] {
-    get
-  }
-  @objc public var invalidProductIdentifiers: [Swift.String] {
-    get
-  }
-  @objc deinit
-}
-@objc(SKXPayment) @objcMembers public class SKPayment : ObjectiveC.NSObject {
-  @objc public var productIdentifier: Swift.String {
-    @objc get
-  }
-  @objc public var quantity: Swift.Int {
-    get
-  }
-  @objc public var requestData: Foundation.Data? {
-    @objc get
-  }
-  @objc public var applicationUsername: Swift.String? {
-    @objc get
-  }
-  @objc public var customPayload: Swift.String?
-  @objc public var externalIdentifier: Swift.String?
-  @objc public var externalTransactionToken: Swift.String?
-  public var paymentMethod: Swift.Int?
-  @objc public var paymentMethodId: Foundation.NSNumber? {
-    @objc get
-    @objc set
-  }
-  @objc required public init(product: XsollaMobileSDK.SKProduct)
-  @objc(paymentWithProduct:) public class func payment(with product: XsollaMobileSDK.SKProduct) -> Self
-  @objc deinit
-}
-@_inheritsConvenienceInitializers @objc(XMRetryPolicies) @objcMembers public class RetryPolicies : ObjectiveC.NSObject {
-  @objc public var defaultRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var pendingOrderStatusQueryRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var createOrderRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var authenticateRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var queryProductsRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var queryPurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var consumePurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc override dynamic public init()
-  @objc deinit
-}
+extension XsollaMobileSDK.SocialNetworkProvider : Swift.Equatable {}
+extension XsollaMobileSDK.SocialNetworkProvider : Swift.Hashable {}
+extension XsollaMobileSDK.SocialNetworkProvider : Swift.RawRepresentable {}
+extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Equatable {}
+extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Hashable {}
+extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.RawRepresentable {}
 extension XsollaMobileSDK.RetryPolicyType : Swift.Equatable {}
 extension XsollaMobileSDK.RetryPolicyType : Swift.Hashable {}
 extension XsollaMobileSDK.RetryPolicyType : Swift.RawRepresentable {}
@@ -674,12 +680,6 @@ extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.Equatable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.Hashable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.RawRepresentable {}
-extension XsollaMobileSDK.SocialNetworkProvider : Swift.Equatable {}
-extension XsollaMobileSDK.SocialNetworkProvider : Swift.Hashable {}
-extension XsollaMobileSDK.SocialNetworkProvider : Swift.RawRepresentable {}
-extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Equatable {}
-extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Hashable {}
-extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SKPaymentTransactionPaystationEvent : Swift.Equatable {}
 extension XsollaMobileSDK.SKPaymentTransactionPaystationEvent : Swift.Hashable {}
 extension XsollaMobileSDK.SKPaymentTransactionPaystationEvent : Swift.RawRepresentable {}
