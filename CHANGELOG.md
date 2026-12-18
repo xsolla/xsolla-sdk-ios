@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.16.2] - 2026-12-18
+
+### Fixed
+
+- Pay Station opened on a folded iPhone Duo now switches to `paystationPresentationForPad` when the phone is unfolded, instead of crashing the app.
+
 ## [3.16.1] - 2026-12-17
 
 ### Fixed

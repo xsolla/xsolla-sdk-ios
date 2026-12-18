@@ -15,6 +15,108 @@ import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+@_hasMissingDesignatedInitializers @objc(SKXProductDiscount) @objcMembers public class SKProductDiscount : ObjectiveC.NSObject {
+  @objc public var identifier: Swift.String? {
+    get
+  }
+  @objc public var price: Foundation.NSDecimalNumber {
+    get
+  }
+  @objc public var priceLocale: Foundation.Locale {
+    get
+  }
+  public var type: XsollaMobileSDK.SKProductDiscount.`Type` {
+    get
+  }
+  public var paymentMode: XsollaMobileSDK.SKProductDiscount.PaymentMode {
+    get
+  }
+  public enum PaymentMode : Swift.UInt {
+    case payAsYouGo
+    case payUpFront
+    case freeTrial
+    public init?(rawValue: Swift.UInt)
+    public typealias RawValue = Swift.UInt
+    public var rawValue: Swift.UInt {
+      get
+    }
+  }
+  public enum `Type` : Swift.UInt {
+    case introductory
+    case subscription
+    public init?(rawValue: Swift.UInt)
+    public typealias RawValue = Swift.UInt
+    public var rawValue: Swift.UInt {
+      get
+    }
+  }
+  @objc public var displayPrice: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers public class SKXError : Foundation.NSError, @unchecked Swift.Sendable {
+  public var errorCode: XsollaMobileSDK.SKError {
+    get
+  }
+  required public init(code: XsollaMobileSDK.SKError, userInfo dict: [Swift.String : Any]? = nil)
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public var localizedDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc public enum SKError : Swift.Int {
+  case unknown = 0
+  case clientInvalid = 1
+  case paymentCancelled = 2
+  case paymentInvalid = 3
+  case aborted = 1000
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(XMLoginManager) @objcMembers public class LoginManager : ObjectiveC.NSObject {
+  @objc public static var shared: XsollaMobileSDK.LoginManager
+  @objc(authWithXsollaWidgetWithSettings:completion:) public func authWithXsollaWidget(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @objc(authWithXsollaAccountWithSettings:completion:) public func authWithXsollaAccount(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @available(iOS 13.0, *)
+  public func loadWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings) async throws -> XsollaMobileSDK.AccessTokenInfo
+  @objc @available(iOS 13.0, *)
+  public func loadWidgetUserInfo(_ settings: XsollaMobileSDK.SKPaymentSettings) async throws
+  public func loadWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
+  public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.AccessTokenInfo, _ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
+  public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.AccessTokenInfo, _ settings: XsollaMobileSDK.SKPaymentSettings, forceRefresh: Swift.Bool, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
+  public func loadWidgetUserInfo(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)
+  @available(swift, obsoleted: 1.0)
+  @objc public func loadWidgetAuthTokenWithSettings(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @available(swift, obsoleted: 1.0)
+  @objc public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.XMAccessTokenInfo, settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @available(swift, obsoleted: 1.0)
+  @objc public func loadWidgetUserInfoWithSettings(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @objc(clearWidgetAuthTokenWithSettings:) public func clearWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings)
+  @objc(authWithPasswordWithSettings:username:password:completion:) public func authWithPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @objc @available(iOS 13.0, *)
+  public func authWithPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String) async throws -> XsollaMobileSDK.XMAccessTokenInfo
+  @objc(registerWithSettings:username:password:email:options:completion:) public func register(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, email: Swift.String, options: XsollaMobileSDK.LoginRegistrationOptions = LoginRegistrationOptions(), completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @objc @available(iOS 13.0, *)
+  public func register(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, email: Swift.String, options: XsollaMobileSDK.LoginRegistrationOptions = LoginRegistrationOptions()) async throws -> XsollaMobileSDK.XMAccessTokenInfo?
+  @objc(resetPasswordWithSettings:username:redirectUrl:completion:) public func resetPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil, completion: @escaping (_ error: (any Swift.Error)?) -> Swift.Void)
+  @objc @available(iOS 13.0, *)
+  public func resetPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil) async throws
+  @objc(resendConfirmationLinkWithSettings:username:redirectUrl:completion:) public func resendConfirmationLink(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil, completion: @escaping (_ error: (any Swift.Error)?) -> Swift.Void)
+  @objc @available(iOS 13.0, *)
+  public func resendConfirmationLink(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil) async throws
+  public func authWithSocialProvider(_ settings: XsollaMobileSDK.SKPaymentSettings, provider: XsollaMobileSDK.SocialNetworkProvider, socialAccessToken: Swift.String, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
+  @available(swift, obsoleted: 1.0, message: "Use authWithSocialProvider in Swift.")
+  @objc(authWithSocialProviderWithSettings:provider:socialAccessToken:completion:) public func authWithSocialProvider(_ settings: XsollaMobileSDK.SKPaymentSettings, provider: XsollaMobileSDK.XMSocialNetworkProvider, socialAccessToken: Swift.String, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
+  @objc override dynamic public init()
+  @objc deinit
+}
 @objc(SKXProductsRequest) @objcMembers public class SKProductsRequest : XsollaMobileSDK.SKRequest {
   @objc weak public var delegate: (any XsollaMobileSDK.SKProductsRequestDelegate)?
   @objc(initWithProductIdentifiers:) public init(productIdentifiers: Swift.Set<Swift.String>)
@@ -53,6 +155,61 @@ public struct AccessTokenInfo : Swift.Codable {
   @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date?, refreshToken: Swift.String?, tokenType: Swift.String, idToken: Swift.String?)
   @objc public init(accessToken: Swift.String, expiresIn: Foundation.Date? = nil, refreshToken: Swift.String? = nil, tokenType: Swift.String)
   @objc public func toJsonString() -> Swift.String?
+  @objc deinit
+}
+@objc(XMLoginPasswordErrorReason) public enum LoginPasswordErrorReason : Swift.Int, Swift.CustomStringConvertible {
+  case other = 0
+  case wrongUsernameOrPassword = 1
+  case accountNotConfirmed = 2
+  case captchaRequired = 3
+  case authenticationDisabled = 4
+  case accountBanned = 5
+  public init(loginApiErrorCode code: Swift.String?)
+  public var description: Swift.String {
+    get
+  }
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(XMLoginPasswordError) final public class LoginPasswordError : Foundation.NSError, @unchecked Swift.Sendable {
+  public static let domain: Swift.String
+  final public var reason: XsollaMobileSDK.LoginPasswordErrorReason {
+    get
+  }
+  final public let serverCode: Swift.String?
+  final public var underlyingError: (any Swift.Error)? {
+    get
+  }
+  public init(reason: XsollaMobileSDK.LoginPasswordErrorReason, message: Swift.String, serverCode: Swift.String? = nil, underlyingError: (any Swift.Error)? = nil)
+  @objc override final public var localizedDescription: Swift.String {
+    @objc get
+  }
+  @objc override final public var description: Swift.String {
+    @objc get
+  }
+  @objc override final public var debugDescription: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(XMLoginRegistrationOptions) @objcMembers final public class LoginRegistrationOptions : ObjectiveC.NSObject {
+  @nonobjc final public var acceptConsent: Swift.Bool?
+  @nonobjc final public var promoEmailAgreement: Swift.Bool?
+  @objc final public var redirectUrl: Swift.String?
+  @objc override dynamic public init()
+  @available(swift, obsoleted: 1.0, message: "Use acceptConsent in Swift.")
+  @objc(acceptConsent) final public var objcAcceptConsent: Foundation.NSNumber? {
+    @objc get
+    @objc set
+  }
+  @available(swift, obsoleted: 1.0, message: "Use promoEmailAgreement in Swift.")
+  @objc(promoEmailAgreement) final public var objcPromoEmailAgreement: Foundation.NSNumber? {
+    @objc get
+    @objc set
+  }
   @objc deinit
 }
 @objc(SKXProductsRequestDelegate) public protocol SKProductsRequestDelegate : XsollaMobileSDK.SKRequestDelegate {
@@ -110,16 +267,23 @@ public struct AccessTokenInfo : Swift.Codable {
   @objc(paymentWithProduct:) public class func payment(with product: XsollaMobileSDK.SKProduct) -> Self
   @objc deinit
 }
-@_inheritsConvenienceInitializers @objc(XMRetryPolicies) @objcMembers public class RetryPolicies : ObjectiveC.NSObject {
-  @objc public var defaultRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var pendingOrderStatusQueryRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var createOrderRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var authenticateRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var queryProductsRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var queryPurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc public var consumePurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
-  @objc override dynamic public init()
-  @objc deinit
+public enum SocialNetworkProvider : Swift.String {
+  case xsolla
+  case epicgames
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@objc public enum XMSocialNetworkProvider : Swift.Int {
+  case xsolla = 0
+  case epicgames = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
 }
 @_inheritsConvenienceInitializers @objc(SKXRequest) public class SKRequest : ObjectiveC.NSObject {
   @objc(start) public func start()
@@ -158,71 +322,9 @@ public struct AccessTokenInfo : Swift.Codable {
   @objc(purchaseWithSKU:) public func purchase(withSKU sku: Swift.String) -> Swift.Bool
   @objc deinit
 }
-@objc(XMRetryPolicyType) public enum RetryPolicyType : Swift.Int {
-  case uniform
-  case exponentialBackoff
-  public var stringValue: Swift.String {
-    get
-  }
-  public init?(string: Swift.String)
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-@objc(XMRetryPolicy) @objcMembers public class RetryPolicy : ObjectiveC.NSObject {
-  @objc final public let type: XsollaMobileSDK.RetryPolicyType
-  @objc final public let maxNumAttempts: Swift.Int
-  final public let intervalMillis: Swift.Int?
-  final public let baseIntervalMillis: Swift.Int?
-  final public let maxIntervalMillis: Swift.Int?
-  final public let maxRandomExtraDelayMillis: Swift.Int?
-  @objc public init(uniform maxNumAttempts: Swift.Int, intervalMillis: Swift.Int)
-  public init(exponentialBackoff maxNumAttempts: Swift.Int, baseIntervalMillis: Swift.Int, maxIntervalMillis: Swift.Int? = nil, maxRandomExtraDelayMillis: Swift.Int? = nil)
-  @objc convenience public init(exponentialBackoff maxNumAttempts: Swift.Int, baseIntervalMillis: Swift.Int, maxIntervalMillis: Foundation.NSNumber? = nil, maxRandomExtraDelayMillis: Foundation.NSNumber? = nil)
-  @objc deinit
-}
 @objc(SKXRequestDelegate) public protocol SKRequestDelegate {
   @objc optional func requestDidFinish(_ request: XsollaMobileSDK.SKRequest)
   @objc optional func request(_ request: XsollaMobileSDK.SKRequest, didFailWithError error: any Swift.Error)
-}
-@_inheritsConvenienceInitializers @objc(XMLoginManager) @objcMembers public class LoginManager : ObjectiveC.NSObject {
-  @objc public static var shared: XsollaMobileSDK.LoginManager
-  @objc(authWithXsollaWidgetWithSettings:completion:) public func authWithXsollaWidget(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @objc(authWithXsollaAccountWithSettings:completion:) public func authWithXsollaAccount(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @available(iOS 13.0, *)
-  public func loadWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings) async throws -> XsollaMobileSDK.AccessTokenInfo
-  @objc @available(iOS 13.0, *)
-  public func loadWidgetUserInfo(_ settings: XsollaMobileSDK.SKPaymentSettings) async throws
-  public func loadWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
-  public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.AccessTokenInfo, _ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
-  public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.AccessTokenInfo, _ settings: XsollaMobileSDK.SKPaymentSettings, forceRefresh: Swift.Bool, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
-  public func loadWidgetUserInfo(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)
-  @available(swift, obsoleted: 1.0)
-  @objc public func loadWidgetAuthTokenWithSettings(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @available(swift, obsoleted: 1.0)
-  @objc public func refreshWidgetAuthToken(_ token: XsollaMobileSDK.XMAccessTokenInfo, settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @available(swift, obsoleted: 1.0)
-  @objc public func loadWidgetUserInfoWithSettings(_ settings: XsollaMobileSDK.SKPaymentSettings, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @objc(clearWidgetAuthTokenWithSettings:) public func clearWidgetAuthToken(_ settings: XsollaMobileSDK.SKPaymentSettings)
-  @objc(authWithPasswordWithSettings:username:password:completion:) public func authWithPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @objc @available(iOS 13.0, *)
-  public func authWithPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String) async throws -> XsollaMobileSDK.XMAccessTokenInfo
-  @objc(registerWithSettings:username:password:email:options:completion:) public func register(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, email: Swift.String, options: XsollaMobileSDK.LoginRegistrationOptions = LoginRegistrationOptions(), completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @objc @available(iOS 13.0, *)
-  public func register(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, password: Swift.String, email: Swift.String, options: XsollaMobileSDK.LoginRegistrationOptions = LoginRegistrationOptions()) async throws -> XsollaMobileSDK.XMAccessTokenInfo?
-  @objc(resetPasswordWithSettings:username:redirectUrl:completion:) public func resetPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil, completion: @escaping (_ error: (any Swift.Error)?) -> Swift.Void)
-  @objc @available(iOS 13.0, *)
-  public func resetPassword(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil) async throws
-  @objc(resendConfirmationLinkWithSettings:username:redirectUrl:completion:) public func resendConfirmationLink(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil, completion: @escaping (_ error: (any Swift.Error)?) -> Swift.Void)
-  @objc @available(iOS 13.0, *)
-  public func resendConfirmationLink(_ settings: XsollaMobileSDK.SKPaymentSettings, username: Swift.String, redirectUrl: Swift.String? = nil) async throws
-  public func authWithSocialProvider(_ settings: XsollaMobileSDK.SKPaymentSettings, provider: XsollaMobileSDK.SocialNetworkProvider, socialAccessToken: Swift.String, completion: @escaping (Swift.Result<XsollaMobileSDK.AccessTokenInfo, any Swift.Error>) -> Swift.Void)
-  @available(swift, obsoleted: 1.0, message: "Use authWithSocialProvider in Swift.")
-  @objc(authWithSocialProviderWithSettings:provider:socialAccessToken:completion:) public func authWithSocialProvider(_ settings: XsollaMobileSDK.SKPaymentSettings, provider: XsollaMobileSDK.XMSocialNetworkProvider, socialAccessToken: Swift.String, completion: @escaping (_ token: XsollaMobileSDK.XMAccessTokenInfo?, _ error: (any Swift.Error)?) -> Swift.Void)
-  @objc override dynamic public init()
-  @objc deinit
 }
 @objc public enum SKPaymentPlatform : Swift.Int, Swift.RawRepresentable {
   case appStore
@@ -360,59 +462,15 @@ public struct AccessTokenInfo : Swift.Codable {
   @objc(setSocialProviderTokenWithProvider:accessToken:) public func setSocialProviderToken(provider: XsollaMobileSDK.XMSocialNetworkProvider, accessToken: Swift.String)
   @objc deinit
 }
-@objc(XMLoginPasswordErrorReason) public enum LoginPasswordErrorReason : Swift.Int, Swift.CustomStringConvertible {
-  case other = 0
-  case wrongUsernameOrPassword = 1
-  case accountNotConfirmed = 2
-  case captchaRequired = 3
-  case authenticationDisabled = 4
-  case accountBanned = 5
-  public init(loginApiErrorCode code: Swift.String?)
-  public var description: Swift.String {
-    get
-  }
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-@_hasMissingDesignatedInitializers @objc(XMLoginPasswordError) final public class LoginPasswordError : Foundation.NSError, @unchecked Swift.Sendable {
-  public static let domain: Swift.String
-  final public var reason: XsollaMobileSDK.LoginPasswordErrorReason {
-    get
-  }
-  final public let serverCode: Swift.String?
-  final public var underlyingError: (any Swift.Error)? {
-    get
-  }
-  public init(reason: XsollaMobileSDK.LoginPasswordErrorReason, message: Swift.String, serverCode: Swift.String? = nil, underlyingError: (any Swift.Error)? = nil)
-  @objc override final public var localizedDescription: Swift.String {
-    @objc get
-  }
-  @objc override final public var description: Swift.String {
-    @objc get
-  }
-  @objc override final public var debugDescription: Swift.String {
-    @objc get
-  }
-  @objc deinit
-}
-@_inheritsConvenienceInitializers @objc(XMLoginRegistrationOptions) @objcMembers final public class LoginRegistrationOptions : ObjectiveC.NSObject {
-  @nonobjc final public var acceptConsent: Swift.Bool?
-  @nonobjc final public var promoEmailAgreement: Swift.Bool?
-  @objc final public var redirectUrl: Swift.String?
+@_inheritsConvenienceInitializers @objc(XMRetryPolicies) @objcMembers public class RetryPolicies : ObjectiveC.NSObject {
+  @objc public var defaultRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var pendingOrderStatusQueryRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var createOrderRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var authenticateRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var queryProductsRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var queryPurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
+  @objc public var consumePurchasesRetryProfileOverride: XsollaMobileSDK.RetryPolicy?
   @objc override dynamic public init()
-  @available(swift, obsoleted: 1.0, message: "Use acceptConsent in Swift.")
-  @objc(acceptConsent) final public var objcAcceptConsent: Foundation.NSNumber? {
-    @objc get
-    @objc set
-  }
-  @available(swift, obsoleted: 1.0, message: "Use promoEmailAgreement in Swift.")
-  @objc(promoEmailAgreement) final public var objcPromoEmailAgreement: Foundation.NSNumber? {
-    @objc get
-    @objc set
-  }
   @objc deinit
 }
 @_hasMissingDesignatedInitializers @objc(SKXPaymentTransaction) @objcMembers public class SKPaymentTransaction : ObjectiveC.NSObject {
@@ -446,6 +504,38 @@ public struct AccessTokenInfo : Swift.Codable {
   @objc public func cancel() -> Swift.Bool
   @objc deinit
 }
+@objc(XMRetryPolicyType) public enum RetryPolicyType : Swift.Int {
+  case uniform
+  case exponentialBackoff
+  public var stringValue: Swift.String {
+    get
+  }
+  public init?(string: Swift.String)
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc(XMRetryPolicy) @objcMembers public class RetryPolicy : ObjectiveC.NSObject {
+  @objc final public let type: XsollaMobileSDK.RetryPolicyType
+  @objc final public let maxNumAttempts: Swift.Int
+  final public let intervalMillis: Swift.Int?
+  final public let baseIntervalMillis: Swift.Int?
+  final public let maxIntervalMillis: Swift.Int?
+  final public let maxRandomExtraDelayMillis: Swift.Int?
+  @objc public init(uniform maxNumAttempts: Swift.Int, intervalMillis: Swift.Int)
+  public init(exponentialBackoff maxNumAttempts: Swift.Int, baseIntervalMillis: Swift.Int, maxIntervalMillis: Swift.Int? = nil, maxRandomExtraDelayMillis: Swift.Int? = nil)
+  @objc convenience public init(exponentialBackoff maxNumAttempts: Swift.Int, baseIntervalMillis: Swift.Int, maxIntervalMillis: Foundation.NSNumber? = nil, maxRandomExtraDelayMillis: Foundation.NSNumber? = nil)
+  @objc deinit
+}
+@objc(SKXPaymentTransactionObserver) public protocol SKPaymentTransactionObserver {
+  @objc optional func paymentQueue(_: XsollaMobileSDK.SKPaymentQueue, updatedTransactions: [XsollaMobileSDK.SKPaymentTransaction])
+  @objc optional func paymentQueue(_: XsollaMobileSDK.SKPaymentQueue, removedTransactions: [XsollaMobileSDK.SKPaymentTransaction])
+  @objc optional func paymentQueueDidChangeStorefront(_: XsollaMobileSDK.SKPaymentQueue)
+  @objc optional func paymentQueue(_ queue: XsollaMobileSDK.SKPaymentQueue, event: XsollaMobileSDK.SKPaymentTransactionPaystationEvent, for transaction: XsollaMobileSDK.SKPaymentTransaction)
+  @objc optional func paymentQueueDidLogin(_ queue: XsollaMobileSDK.SKPaymentQueue)
+}
 @objc @_hasMissingDesignatedInitializers public class SKXRestorationError : Foundation.NSError, @unchecked Swift.Sendable {
   public var errorCode: XsollaMobileSDK.SKRestorationError {
     get
@@ -465,6 +555,19 @@ public struct AccessTokenInfo : Swift.Codable {
   case alreadyInProgress = 2
   case pendingTransactions = 3
   case requestFailed = 4
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc(SKXPaymentTransactionPaystationEvent) public enum SKPaymentTransactionPaystationEvent : Swift.Int {
+  case willOpen = 0
+  case opened = 1
+  case loaded = 2
+  case willClose = 3
+  case closed = 4
+  case openedExternally = 5
   public init?(rawValue: Swift.Int)
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
@@ -498,38 +601,12 @@ public struct JwtPayload : Swift.Codable {
   }
   public func encode(to encoder: any Swift.Encoder) throws
 }
-@objc(SKXPaymentTransactionObserver) public protocol SKPaymentTransactionObserver {
-  @objc optional func paymentQueue(_: XsollaMobileSDK.SKPaymentQueue, updatedTransactions: [XsollaMobileSDK.SKPaymentTransaction])
-  @objc optional func paymentQueue(_: XsollaMobileSDK.SKPaymentQueue, removedTransactions: [XsollaMobileSDK.SKPaymentTransaction])
-  @objc optional func paymentQueueDidChangeStorefront(_: XsollaMobileSDK.SKPaymentQueue)
-  @objc optional func paymentQueue(_ queue: XsollaMobileSDK.SKPaymentQueue, event: XsollaMobileSDK.SKPaymentTransactionPaystationEvent, for transaction: XsollaMobileSDK.SKPaymentTransaction)
-  @objc optional func paymentQueueDidLogin(_ queue: XsollaMobileSDK.SKPaymentQueue)
-}
-public enum SocialNetworkProvider : Swift.String {
-  case xsolla
-  case epicgames
-  public init?(rawValue: Swift.String)
-  public typealias RawValue = Swift.String
-  public var rawValue: Swift.String {
-    get
-  }
-}
-@objc public enum XMSocialNetworkProvider : Swift.Int {
-  case xsolla = 0
-  case epicgames = 1
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-@objc(SKXPaymentTransactionPaystationEvent) public enum SKPaymentTransactionPaystationEvent : Swift.Int {
-  case willOpen = 0
-  case opened = 1
-  case loaded = 2
-  case willClose = 3
-  case closed = 4
-  case openedExternally = 5
+@objc public enum SKPaymentTransactionState : Swift.Int {
+  case purchasing = 0
+  case purchased = 1
+  case failed = 2
+  case restored = 3
+  case deferred = 4
   public init?(rawValue: Swift.Int)
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
@@ -546,18 +623,6 @@ public enum SocialNetworkProvider : Swift.String {
   @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
   @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
   @objc deinit
-}
-@objc public enum SKPaymentTransactionState : Swift.Int {
-  case purchasing = 0
-  case purchased = 1
-  case failed = 2
-  case restored = 3
-  case deferred = 4
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
 }
 @_hasMissingDesignatedInitializers @objc(SKXProduct) @objcMembers public class SKProduct : ObjectiveC.NSObject {
   @objc public var productIdentifier: Swift.String {
@@ -589,80 +654,24 @@ public enum SocialNetworkProvider : Swift.String {
   }
   @objc deinit
 }
-@_hasMissingDesignatedInitializers @objc(SKXProductDiscount) @objcMembers public class SKProductDiscount : ObjectiveC.NSObject {
-  @objc public var identifier: Swift.String? {
-    get
-  }
-  @objc public var price: Foundation.NSDecimalNumber {
-    get
-  }
-  @objc public var priceLocale: Foundation.Locale {
-    get
-  }
-  public var type: XsollaMobileSDK.SKProductDiscount.`Type` {
-    get
-  }
-  public var paymentMode: XsollaMobileSDK.SKProductDiscount.PaymentMode {
-    get
-  }
-  public enum PaymentMode : Swift.UInt {
-    case payAsYouGo
-    case payUpFront
-    case freeTrial
-    public init?(rawValue: Swift.UInt)
-    public typealias RawValue = Swift.UInt
-    public var rawValue: Swift.UInt {
-      get
-    }
-  }
-  public enum `Type` : Swift.UInt {
-    case introductory
-    case subscription
-    public init?(rawValue: Swift.UInt)
-    public typealias RawValue = Swift.UInt
-    public var rawValue: Swift.UInt {
-      get
-    }
-  }
-  @objc public var displayPrice: Swift.String {
-    @objc get
-  }
-  @objc deinit
-}
-@objc @_hasMissingDesignatedInitializers public class SKXError : Foundation.NSError, @unchecked Swift.Sendable {
-  public var errorCode: XsollaMobileSDK.SKError {
-    get
-  }
-  required public init(code: XsollaMobileSDK.SKError, userInfo dict: [Swift.String : Any]? = nil)
-  @objc override dynamic public var description: Swift.String {
-    @objc get
-  }
-  @objc override dynamic public var localizedDescription: Swift.String {
-    @objc get
-  }
-  @objc deinit
-}
-@objc public enum SKError : Swift.Int {
-  case unknown = 0
-  case clientInvalid = 1
-  case paymentCancelled = 2
-  case paymentInvalid = 3
-  case aborted = 1000
-  public init?(rawValue: Swift.Int)
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
+extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.Equatable {}
+extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.Hashable {}
+extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.RawRepresentable {}
+extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.Equatable {}
+extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.Hashable {}
+extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.RawRepresentable {}
+extension XsollaMobileSDK.SKError : Swift.Equatable {}
+extension XsollaMobileSDK.SKError : Swift.Hashable {}
+extension XsollaMobileSDK.SKError : Swift.RawRepresentable {}
+extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.Equatable {}
+extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.Hashable {}
+extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SocialNetworkProvider : Swift.Equatable {}
 extension XsollaMobileSDK.SocialNetworkProvider : Swift.Hashable {}
 extension XsollaMobileSDK.SocialNetworkProvider : Swift.RawRepresentable {}
 extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Equatable {}
 extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.Hashable {}
 extension XsollaMobileSDK.XMSocialNetworkProvider : Swift.RawRepresentable {}
-extension XsollaMobileSDK.RetryPolicyType : Swift.Equatable {}
-extension XsollaMobileSDK.RetryPolicyType : Swift.Hashable {}
-extension XsollaMobileSDK.RetryPolicyType : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SKPaymentPlatform : Swift.Equatable {}
 extension XsollaMobileSDK.SKPaymentPlatform : Swift.Hashable {}
 extension XsollaMobileSDK.SKPaystationTheme : Swift.Equatable {}
@@ -674,9 +683,9 @@ extension XsollaMobileSDK.SKPaystationSize : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SKLogLevel : Swift.Equatable {}
 extension XsollaMobileSDK.SKLogLevel : Swift.Hashable {}
 extension XsollaMobileSDK.SKLogLevel : Swift.RawRepresentable {}
-extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.Equatable {}
-extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.Hashable {}
-extension XsollaMobileSDK.LoginPasswordErrorReason : Swift.RawRepresentable {}
+extension XsollaMobileSDK.RetryPolicyType : Swift.Equatable {}
+extension XsollaMobileSDK.RetryPolicyType : Swift.Hashable {}
+extension XsollaMobileSDK.RetryPolicyType : Swift.RawRepresentable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.Equatable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.Hashable {}
 extension XsollaMobileSDK.SKRestorationError : Swift.RawRepresentable {}
@@ -686,12 +695,3 @@ extension XsollaMobileSDK.SKPaymentTransactionPaystationEvent : Swift.RawReprese
 extension XsollaMobileSDK.SKPaymentTransactionState : Swift.Equatable {}
 extension XsollaMobileSDK.SKPaymentTransactionState : Swift.Hashable {}
 extension XsollaMobileSDK.SKPaymentTransactionState : Swift.RawRepresentable {}
-extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.Equatable {}
-extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.Hashable {}
-extension XsollaMobileSDK.SKProductDiscount.PaymentMode : Swift.RawRepresentable {}
-extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.Equatable {}
-extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.Hashable {}
-extension XsollaMobileSDK.SKProductDiscount.`Type` : Swift.RawRepresentable {}
-extension XsollaMobileSDK.SKError : Swift.Equatable {}
-extension XsollaMobileSDK.SKError : Swift.Hashable {}
-extension XsollaMobileSDK.SKError : Swift.RawRepresentable {}
